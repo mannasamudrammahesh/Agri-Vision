@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agri-Vision | Cotton Crop Analyzer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌱 Agri-Vision</h1>
+            <p class="subtitle">Cotton Crop Maturity & Health Classifier</p>
+        </header>
+
+        <main>
+            <div class="upload-section">
+                <div class="upload-box" id="uploadBox">
+                    <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="17 8 12 3 7 8"></polyline>
+                        <line x1="12" y1="3" x2="12" y2="15"></line>
+                    </svg>
+                    <p class="upload-text">Click to upload or drag and drop</p>
+                    <p class="upload-subtext">Cotton crop image (JPG, PNG)</p>
+                    <input type="file" id="imageInput" accept="image/*" hidden>
+                </div>
+                
+                <div class="preview-section" id="previewSection" style="display: none;">
+                    <img id="previewImage" alt="Preview">
+                    <button class="btn-secondary" id="changeImageBtn">Change Image</button>
+                </div>
+                
+                <button class="btn-primary" id="analyzeBtn" disabled>
+                    <span id="btnText">Analyze Crop</span>
+                    <span id="btnLoader" class="loader" style="display: none;"></span>
+                </button>
+            </div>
+
+            <div class="results-section" id="resultsSection" style="display: none;">
+                <h2>Analysis Results</h2>
+                
+                <div class="results-grid">
+                    <div class="result-card stage-card">
+                        <h3>Growth Stage</h3>
+                        <div class="stage-result" id="stageResult">-</div>
+                        <div class="confidence" id="stageConfidence">-</div>
+                    </div>
+                    
+                    <div class="result-card health-card">
+                        <h3>Health Score</h3>
+                        <div class="health-score" id="healthScore">-</div>
+                        <div class="health-bar">
+                            <div class="health-bar-fill" id="healthBarFill"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="result-card status-card">
+                        <h3>Status Indicators</h3>
+                        <div class="status-item">
+                            <span>Bursting/Ripped:</span>
+                            <span class="status-badge" id="rippedStatus">-</span>
+                        </div>
+                        <div class="status-item">
+                            <span>Anomaly Detected:</span>
+                            <span class="status-badge" id="anomalyStatus">-</span>
+                        </div>
+                        <div class="status-item">
+                            <span>Anomaly Probability:</span>
+                            <span id="anomalyProb">-</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="probabilities-section">
+                    <h3>All Stage Probabilities</h3>
+                    <div class="probability-bars" id="probabilityBars"></div>
+                </div>
+
+                <div class="gradcam-section" id="gradcamSection" style="display: none;">
+                    <h3>Grad-CAM Visualization</h3>
+                    <p class="gradcam-description">Heatmap showing where the model focuses to make decisions</p>
+                    <img id="gradcamImage" alt="Grad-CAM Heatmap">
+                </div>
+
+                <div class="recommendation-section">
+                    <h3>Recommendations</h3>
+                    <div class="recommendation-text" id="recommendationText"></div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>🚀 Powered by Deep Learning • EfficientNet + Multi-Task Learning</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
